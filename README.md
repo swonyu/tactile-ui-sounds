@@ -39,7 +39,7 @@ button.addEventListener('click', () => {
 })
 ```
 
-Call `play` from a user gesture to enable browser audio. Each play can overlap the previous one. Use `await player.preload('Paper')` to prepare one material, or `await player.preload()` for all twelve clips. A relative `base` points to the audio folder relative to the module URL. The default format is `wav`. Use `format: 'ogg'` where your browser supports Vorbis. Call `await player.dispose()` when the game closes. During playback, the player waits up to 1.2 seconds for audio to unlock and another 1.2 seconds for the clip to load. Preload the sounds to avoid a delay on the first tap.
+Call `play` from a user gesture to enable browser audio. Each play can overlap the previous one. Use `await player.preload('Paper')` to prepare one material, or `await player.preload()` for all twelve clips. A relative `base` points to the audio folder relative to the module URL. The default format is `wav`. Use `format: 'ogg'` where your browser supports Vorbis. Call `await player.dispose()` when the game closes. During playback, the player waits up to 1.2 seconds for audio to unlock and another 1.2 seconds for the clip to load. Preload the sounds to avoid a delay on the first tap. Each clip has an eight-second load deadline. A stalled clip is dropped from the cache so the next request can retry it.
 
 ## Build and check
 

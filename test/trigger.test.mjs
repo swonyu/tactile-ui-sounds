@@ -214,17 +214,22 @@ test('a decode finishing after disposal cannot start a voice', async t => {
 })
 
 function manualClock(t) {
-  const timers = new Set()
+  const timers = new Map()
   stub(t, 'setTimeout', (fn, ms) => {
-    assert.ok(ms > 0 && ms < 3000)
-    timers.add(fn)
+    assert.ok(ms === 1200 || ms === 8000)
+    timers.set(fn, ms)
     return fn
   })
   stub(t, 'clearTimeout', fn => timers.delete(fn))
-  return () => {
-    assert.equal(timers.size, 1)
-    for (const fn of timers) fn()
+  function expire(ms = 1200) {
+    const due = [...timers].filter(([, deadline]) => deadline === ms)
+    assert.equal(due.length, 1)
+    const [[fn]] = due
+    timers.delete(fn)
+    fn()
   }
+  expire.count = () => timers.size
+  return expire
 }
 
 test('a blocked gesture expires and never starts on the next unlock', async t => {
@@ -269,4 +274,85 @@ test('a slow load cannot sound late but its buffer remains useful for another tr
   await player.play('Relay', 'press')
   assert.deepEqual([f.urls.length, f.decodes, f.voices.length], [1, 1, 1])
   await player.dispose()
+})
+
+test('a hung fetch expires in preload without evicting healthy clips or a newer fetch', async t => {
+  const f = browser(t)
+  const expire = manualClock(t)
+  const stalled = deferred()
+  const retry = deferred()
+  let firstSignal
+  f.request = (url, { signal }) => {
+    if (!url.pathname.endsWith('error_01.wav')) return ok
+    if (firstSignal) return retry.promise
+    firstSignal = signal
+    return stalled.promise
+  }
+  const player = createTactile()
+  const old = assert.rejects(player.preload('Paper'), /error_01.wav.*timed out/)
+  await player.play('Paper', 'open')
+  assert.deepEqual([f.urls.length, f.decodes, f.voices.length], [4, 3, 1])
+  expire(8000)
+  await old
+  assert.ok(firstSignal.aborted)
+  await player.play('Paper', 'confirm')
+  const fresh = player.preload('Paper')
+  // An uncooperative transport can reject long after its abort signal.
+  stalled.reject(new Error('late fetch failure'))
+  await new Promise(done => setImmediate(done))
+  const hit = player.play('Paper', 'error')
+  retry.resolve(ok)
+  await Promise.all([fresh, hit])
+  assert.deepEqual([f.urls.length, f.decodes, f.voices.length], [5, 4, 3])
+  assert.equal(expire.count(), 0)
+  await player.dispose()
+})
+
+test('an unresponsive decode expires after the play guard and its late buffer is ignored', async t => {
+  const f = browser(t)
+  const expire = manualClock(t)
+  const started = deferred()
+  const stalled = deferred()
+  f.decode = () => { started.resolve(); return stalled.promise }
+  const player = createTactile()
+  const old = assert.rejects(player.play('Relay', 'confirm'), /too long/)
+  await started.promise
+  expire()
+  await old
+  assert.equal(f.voices.length, 0)
+  const fresh = { version: 2 }
+  f.decode = async () => fresh
+  const preloading = assert.rejects(player.preload('Relay'), /confirm_01.wav.*timed out/)
+  await player.play('Relay', 'open')
+  expire(8000)
+  await preloading
+  await player.play('Relay', 'confirm')
+  stalled.resolve({ version: 1 })
+  await new Promise(done => setImmediate(done))
+  await player.play('Relay', 'confirm')
+  assert.equal(f.voices[2].buffer, fresh)
+  assert.deepEqual([f.urls.length, f.decodes, f.voices.length], [5, 5, 3])
+  assert.equal(expire.count(), 0)
+  await player.dispose()
+})
+
+test('dispose settles a stalled transport and a stalled decode without waiting for deadlines', async t => {
+  const f = browser(t)
+  const expire = manualClock(t)
+  const started = deferred()
+  const signals = []
+  f.request = (url, { signal }) => {
+    signals.push(signal)
+    return url.pathname.endsWith('open_01.wav') ? ok : new Promise(() => {})
+  }
+  f.decode = () => { started.resolve(); return new Promise(() => {}) }
+  const player = createTactile()
+  const preload = assert.rejects(player.preload('Ceramic'), /disposed/)
+  const play = assert.rejects(player.play('Ceramic', 'open'), /disposed/)
+  await started.promise
+  await player.dispose()
+  await Promise.all([preload, play])
+  assert.equal(signals.length, 4)
+  assert.ok(signals.every(signal => signal.aborted))
+  assert.deepEqual([expire.count(), f.voices.length, f.closes], [0, 0, 1])
 })

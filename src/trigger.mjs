@@ -32,13 +32,13 @@ export function createTactile({ base = '../audio/', volume = 0.8, format = 'wav'
 
   // Never play a stale UI event after a later gesture unlocks audio or a
   // slow download completes. Keep successful late decodes for the next hit.
-  async function wait(work, timeoutMessage) {
+  async function wait(work, timeoutMessage, ms = 1200) {
     const { signal } = requests
     let timer, cancel
     const interrupted = new Promise((resolve, reject) => {
       cancel = () => reject(new Error('Tactile player is disposed'))
       signal.addEventListener('abort', cancel, { once: true })
-      if (timeoutMessage) timer = setTimeout(() => reject(new Error(timeoutMessage)), 1200)
+      timer = setTimeout(() => reject(new Error(timeoutMessage)), ms)
     })
     try {
       return await Promise.race([work, interrupted])
@@ -48,24 +48,28 @@ export function createTactile({ base = '../audio/', volume = 0.8, format = 'wav'
     }
   }
 
-  // Cache the pending promise too. A failed clip can be retried on the next call.
+  async function read(ctx, path, signal) {
+    const response = await fetch(new URL(path, root), { signal })
+    if (!response.ok) throw new Error(`HTTP ${response.status}`)
+    const bytes = await response.arrayBuffer()
+    if (signal.aborted) throw signal.reason
+    return ctx.decodeAudioData(bytes)
+  }
+
+  // One deadline per shared load, independent of individual play attempts.
+  // Only the winning promise owns the cache entry, even if an old decode
+  // finishes after a timeout and a retry.
   function load(ctx, material, action) {
     const path = `${format.toUpperCase()}/${material}/${action}_01.${format}`
     if (!clips.has(path)) {
-      const pending = fetch(new URL(path, root), { signal: requests.signal })
-        .then(response => {
-          if (!response.ok) throw new Error(`HTTP ${response.status}`)
-          return response.arrayBuffer()
-        })
-        .then(bytes => {
-          check()
-          return ctx.decodeAudioData(bytes)
-        })
-        .catch(cause => {
-          clips.delete(path)
-          check()
-          throw new Error(`Cannot load ${path}: ${cause.message}`, { cause })
-        })
+      const request = new AbortController()
+      const work = read(ctx, path, request.signal)
+      const pending = wait(work, 'Clip load timed out', 8000).catch(cause => {
+        if (clips.get(path) === pending) clips.delete(path)
+        request.abort()
+        check()
+        throw new Error(`Cannot load ${path}: ${cause.message}`, { cause })
+      })
       clips.set(path, pending)
     }
     return clips.get(path)
@@ -77,7 +81,7 @@ export function createTactile({ base = '../audio/', volume = 0.8, format = 'wav'
     const selected = material === undefined ? materials : [material]
     if (!selected.every(m => materials.includes(m))) throw new RangeError('Unknown material')
     const ctx = audio()
-    await wait(Promise.all(selected.flatMap(m => actions.map(a => load(ctx, m, a)))))
+    await Promise.all(selected.flatMap(m => actions.map(a => load(ctx, m, a))))
     check()
   }
 
