@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#dadedd">
+<meta name="description" content="A free offline UI soundboard for game and app developers. Try 12 sounds, combine up to eight steps and save WAV or Ogg files. No account needed.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tactile 12 · Free UI sounds">
+<meta property="og:description" content="Try soft paper clicks, ceramic tones and mechanical switches. Layer up to eight steps and export one WAV, entirely in your browser.">
+<meta property="og:image" content="https://swonyu.github.io/tactile-ui-sounds/tactile-12.png">
+<meta property="og:image:alt" content="Tactile 12 with press and confirm sound pads">
+<meta property="og:url" content="https://swonyu.github.io/tactile-ui-sounds/">
+<link rel="canonical" href="https://swonyu.github.io/tactile-ui-sounds/">
+<title>Tactile 12 · Free UI sound effects and WAV sequence builder</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23232624'/%3E%3Cpath d='M13 31v8m9-17v23m10-32v38m10-29v22m9-16v8' stroke='%23ff642f' stroke-width='6'/%3E%3C/svg%3E">
+<style>@@CSS@@</style>
+</head>
+<body class="sample">
+<main>
+<header>
+<div class="brand">
+<svg aria-hidden="true" class="mark" width="52" height="45" viewBox="0 0 52 45"><path d="M2 16h7v13H2zm10-8h7v29h-7zM22 0h7v45h-7zM32 8h7v29h-7zm10 8h7v13h-7z"/></svg>
+<h1>Tactile<span>12</span></h1>
+<div class="subline">UI sound kit <b>01</b><br>Free sampler</div>
+</div>
+<div class="tools">
+<button id="tour" class="minor" type="button"><i data-icon="play"></i><span>Play demo</span></button>
+<button id="help" class="round" type="button" aria-label="How to use Tactile" title="How to use Tactile">?</button>
+</div>
+</header>
+<noscript>Turn on JavaScript in your browser to use the sampler.</noscript>
+<div id="problem" role="alert" hidden></div>
+<section class="instrument" aria-label="Sound instrument">
+<div class="face">
+<section class="channel" aria-label="Active sound">
+<div class="display">
+<div class="status"><span class="pip"></span><span id="materialRead">Ceramic</span><span aria-hidden="true">/</span><span id="versionRead">01</span><span id="format">48 kHz · 24 bit</span></div>
+<div class="waveTitle"><h2 id="current">Confirm</h2><button type="button" class="replay" id="replay" aria-label="Replay sound" title="Replay sound"><i data-icon="play"></i></button></div>
+<div class="wave"><svg id="wave" viewBox="0 0 560 92" aria-hidden="true" preserveAspectRatio="none"><path id="barpath" d=""/></svg><div class="needle" id="needle"></div></div>
+<div class="status foot"><span id="filename"></span><span id="time"></span></div>
+</div>
+<div class="downloads">
+<button id="wav" class="light"><i data-icon="save"></i>WAV</button>
+<button id="ogg" class="light"><i data-icon="save"></i>OGG</button>
+<button id="add" class="light" title="Add selected sound to sequence"><i data-icon="plus"></i>Add step</button>
+</div>
+<div class="selector">
+<div class="cap">Material</div>
+<div class="banks" role="group" aria-label="Material">
+<button data-bank="Paper"><i data-icon="paper"></i>Paper</button>
+<button data-bank="Ceramic" aria-pressed="true"><i data-icon="ceramic"></i>Ceramic</button>
+<button data-bank="Relay"><i data-icon="relay"></i>Relay</button>
+</div>
+</div>
+<div class="settings">
+
+<label class="vol"><i data-icon="volume"></i><input id="vol" aria-label="Preview volume" type="range" min="0" max="100" step="1" value="75"><output id="level" for="vol">75%</output></label>
+</div>
+</section>
+<section class="pads" aria-label="Sound pads">
+<div class="stripe"><span class="cap">Tap to play</span><span class="vent" aria-hidden="true"></span><span class="cap count" id="count">4 actions</span></div>
+<div id="grid" class="grid" role="group" aria-label="Actions"></div>
+</section>
+</div>
+<section class="composer" aria-label="Sequence builder">
+<div class="rail">
+<h2>Sequence <span id="steps">0/8</span></h2>
+<button id="example" class="text">Try a preset</button>
+<button id="clear" class="text" disabled>Clear</button>
+<div class="spacer"></div>
+<label class="timing">Step time <select id="tempo" aria-label="Step time between sounds"><option value="100">100 ms</option><option value="175">175 ms</option><option value="250">250 ms</option><option selected value="350">350 ms</option><option value="500">500 ms</option><option value="750">750 ms</option><option value="1000">1 sec</option></select></label>
+</div>
+<div class="lane">
+<div id="slots" class="slots" role="group" aria-label="Sequence steps"><span class="empty">Tap a pad, then Add step to build a sequence.</span></div>
+<div class="transport">
+<button class="primary" type="button" id="run" disabled><i data-icon="play"></i><span>Play</span></button>
+<button class="light" type="button" id="mix" disabled><i data-icon="save"></i>Mix WAV</button>
+</div>
+</div>
+</section>
+</section>
+<div class="remarks"><span id="notice" role="status" aria-live="polite">12 sounds · Keys 1 to 4 · Three materials</span><button class="text" id="terms">Usage rights</button></div>
+<footer><span>Free UI sounds for games and apps</span><nav aria-label="Resources"><a href="https://github.com/swonyu/tactile-ui-sounds" target="_blank" rel="noopener noreferrer">Files and code ↗</a><a href="https://salayed.gumroad.com/l/tactile-96-ui-sounds" target="_blank" rel="noopener noreferrer">Full library (paid) ↗</a></nav></footer>
+<dialog id="guide" aria-labelledby="guideTitle">
+<div class="dialogTop"><h2 id="guideTitle">Quick start</h2><button class="round" id="dismiss" aria-label="Close instructions"><i data-icon="x"></i></button></div>
+<div id="start">
+<h3>Play a sound</h3>
+<p>Choose a material, then tap a pad or press its keyboard key. Change materials to compare three versions of an action. Use the triangle on the display to replay the selected sound. Press Escape to stop playback.</p>
+<label class="hotkeys"><input id="shortcuts" type="checkbox" checked> Enable single-key shortcuts</label>
+<h3>Save a file</h3>
+<p>WAV and OGG save the selected sound in its original format. The volume slider only changes what you hear here.</p>
+<h3>Make a sequence</h3>
+<p>Choose a sound and use Add step. Mix materials freely. Try a preset fills an empty sequence. Step time sets the delay between the starts of two sounds. Click a step to remove it. Mix WAV saves a single audio file, including any overlapping tails.</p>
+<p>The sequence clears when you reload. Audio runs in your browser. No recording or network access is needed.</p>
+</div>
+<div id="rights" hidden>@@RIGHTS@@</div>
+</dialog>
+</main>
+<script id="clips" type="application/json">@@DATA@@</script>
+<script>@@ENGINE@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

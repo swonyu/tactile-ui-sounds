@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tactile 12 · Web Audio example</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; display: grid; place-items: center; min-height: 100vh; color: #1f2520; background: #e7ebe8; font: 17px/1.5 system-ui, sans-serif }
+main { width: min(92%, 480px); padding: 28px }
+h1 { margin: 0; letter-spacing: -.06em; font-size: 42px }
+button, a { color: inherit }
+button { padding: 14px 28px; font: inherit; font-weight: 600; cursor: pointer; background: #ff7745; border: 1px solid #be4e25; box-shadow: 0 4px #a54423; border-radius: 9px }
+button:active { transform: translateY(2px); box-shadow: 0 2px #a54423 }
+#status { min-height: 52px }
+</style>
+<main>
+<h1>Tactile 12</h1>
+<p>Press Confirm to play a ceramic chime with the Web Audio helper. Try two quick clicks to hear the notes overlap.</p>
+<button id="confirm" type="button" disabled>Confirm</button>
+<p id="status" role="status">Loading the playback helper. If this message remains, serve this folder over HTTP and open the example in a browser.</p>
+<a href="docs/index.html">Open the full free sampler</a>
+</main>
+<script type="module">
+import { createTactile } from './src/trigger.mjs'
+const player = createTactile({ volume: 0.65 })
+const status = document.querySelector('#status')
+document.querySelector('#confirm').disabled = false
+status.textContent = 'Ready to play'
+let plays = 0
+document.querySelector('#confirm').addEventListener('click', async () => {
+  try {
+    await player.play('Ceramic', 'confirm')
+    status.textContent = 'Ceramic confirm · ' + (++plays) + (plays === 1 ? ' play' : ' plays')
+  } catch {
+    status.textContent = 'Playback failed. Check that local HTTP serving and browser audio are available.'
+  }
+})
+</script>
+</html>

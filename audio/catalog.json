@@ -1,0 +1,110 @@
+[
+  {
+    "palette": "Paper",
+    "event": "press",
+    "take": "01",
+    "wav": "WAV/Paper/press_01.wav",
+    "ogg": "OGG/Paper/press_01.ogg",
+    "duration": 0.05075,
+    "peak_dbfs": -11.4842
+  },
+  {
+    "palette": "Paper",
+    "event": "open",
+    "take": "01",
+    "wav": "WAV/Paper/open_01.wav",
+    "ogg": "OGG/Paper/open_01.ogg",
+    "duration": 0.17308333,
+    "peak_dbfs": -15.6579
+  },
+  {
+    "palette": "Paper",
+    "event": "confirm",
+    "take": "01",
+    "wav": "WAV/Paper/confirm_01.wav",
+    "ogg": "OGG/Paper/confirm_01.ogg",
+    "duration": 0.2255625,
+    "peak_dbfs": -12.4862
+  },
+  {
+    "palette": "Paper",
+    "event": "error",
+    "take": "01",
+    "wav": "WAV/Paper/error_01.wav",
+    "ogg": "OGG/Paper/error_01.ogg",
+    "duration": 0.14685417,
+    "peak_dbfs": -10.6481
+  },
+  {
+    "palette": "Ceramic",
+    "event": "press",
+    "take": "01",
+    "wav": "WAV/Ceramic/press_01.wav",
+    "ogg": "OGG/Ceramic/press_01.ogg",
+    "duration": 0.08770833,
+    "peak_dbfs": -11.0344
+  },
+  {
+    "palette": "Ceramic",
+    "event": "open",
+    "take": "01",
+    "wav": "WAV/Ceramic/open_01.wav",
+    "ogg": "OGG/Ceramic/open_01.ogg",
+    "duration": 0.22279167,
+    "peak_dbfs": -14.9033
+  },
+  {
+    "palette": "Ceramic",
+    "event": "confirm",
+    "take": "01",
+    "wav": "WAV/Ceramic/confirm_01.wav",
+    "ogg": "OGG/Ceramic/confirm_01.ogg",
+    "duration": 0.29897917,
+    "peak_dbfs": -14.4455
+  },
+  {
+    "palette": "Ceramic",
+    "event": "error",
+    "take": "01",
+    "wav": "WAV/Ceramic/error_01.wav",
+    "ogg": "OGG/Ceramic/error_01.ogg",
+    "duration": 0.18227083,
+    "peak_dbfs": -10.1699
+  },
+  {
+    "palette": "Relay",
+    "event": "press",
+    "take": "01",
+    "wav": "WAV/Relay/press_01.wav",
+    "ogg": "OGG/Relay/press_01.ogg",
+    "duration": 0.04870833,
+    "peak_dbfs": -12.8134
+  },
+  {
+    "palette": "Relay",
+    "event": "open",
+    "take": "01",
+    "wav": "WAV/Relay/open_01.wav",
+    "ogg": "OGG/Relay/open_01.ogg",
+    "duration": 0.1423125,
+    "peak_dbfs": -13.1512
+  },
+  {
+    "palette": "Relay",
+    "event": "confirm",
+    "take": "01",
+    "wav": "WAV/Relay/confirm_01.wav",
+    "ogg": "OGG/Relay/confirm_01.ogg",
+    "duration": 0.18675,
+    "peak_dbfs": -11.4496
+  },
+  {
+    "palette": "Relay",
+    "event": "error",
+    "take": "01",
+    "wav": "WAV/Relay/error_01.wav",
+    "ogg": "OGG/Relay/error_01.ogg",
+    "duration": 0.13360417,
+    "peak_dbfs": -10.718
+  }
+]

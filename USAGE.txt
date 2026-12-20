@@ -1,0 +1,7 @@
+Tactile 12 usage rights
+
+Use and adapt the twelve sounds, the audio engine and the playback helper in personal or commercial projects. Games, websites, apps, prototypes, podcasts, videos and client work are all fine. Credit is optional. No additional royalties are due. You can deliver finished projects with the sounds and the code embedded.
+
+You may clone or fork this repository to build and adapt the sampler for your own use. You can include the JavaScript playback helper and engine in source or compiled form in your projects. Keep the sounds and the sampler out of standalone asset distributions, other sample packs and competing sound libraries. This includes sequences that would be distributed as standalone sound assets. Please share the project link if you want to point someone to the files.
+
+The permission is nonexclusive and only covers this edition. The audio was synthesized with original code developed with AI assistance. No third-party sound recordings were used.
