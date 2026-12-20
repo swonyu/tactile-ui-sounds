@@ -1,0 +1,5 @@
+[
+  {"file": "Paper/press_01.wav", "gain_db": -2},
+  {"file": "Relay/open_01.wav", "at_ms": 38, "gain_db": -9, "semitones": -3},
+  {"file": "Ceramic/confirm_01.wav", "at_ms": 124, "gain_db": -2, "semitones": 2}
+]

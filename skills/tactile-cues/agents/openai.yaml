@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tactile Cues"
+  short_description: "Mix local WAV files into game and app sound effects"
+  default_prompt: "Use $tactile-cues to layer my tap and chime into a short confirmation sound and keep the recipe editable."

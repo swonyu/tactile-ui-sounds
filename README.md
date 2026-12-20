@@ -25,6 +25,18 @@ Each of the twelve sounds comes in two mono formats at 48 kHz. Choose [24-bit WA
 - **Ceramic**  [Press](audio/WAV/Ceramic/press_01.wav) · [Open](audio/WAV/Ceramic/open_01.wav) · [Confirm](audio/WAV/Ceramic/confirm_01.wav) · [Error](audio/WAV/Ceramic/error_01.wav)
 - **Relay**  [Press](audio/WAV/Relay/press_01.wav) · [Open](audio/WAV/Relay/open_01.wav) · [Confirm](audio/WAV/Relay/confirm_01.wav) · [Error](audio/WAV/Relay/error_01.wav)
 
+## Mix a cue from the command line
+
+The [Tactile Cues skill](skills/tactile-cues/SKILL.md) works with these sounds or short WAVs you already have. Run this from the project folder with Python 3.9 or newer. It uses the standard library and leaves the source files alone.
+
+```sh
+python3 skills/tactile-cues/scripts/render.py audio/WAV skills/tactile-cues/assets/menu-confirm.json menu-confirm.wav
+```
+
+The [example recipe](skills/tactile-cues/assets/menu-confirm.json) starts with a paper tap, brings in a softer switch after 38 ms and plays a ceramic confirmation at 124 ms. Lower the chime by setting its `semitones` to zero and use a new output name to compare the two versions. A positive pitch change also shortens the sound. The result is a mono 24 bit WAV at 48 kHz.
+
+If you use a coding agent that supports local skills, the entire `skills/tactile-cues` folder is portable. The audio stays in your project. For example, ask the agent to use the tap and chime in your game folder to create a short confirmation, keep the chime 90 ms behind the tap and save both the WAV and its recipe.
+
 ## Add a sound to a web game
 
 Copy `src/trigger.mjs` and `audio/` to your project, keeping the folder structure. Serve them from your app or a local HTTP server. Use the [working example](example.html) as a starting point.
@@ -44,6 +56,8 @@ Call `play` from a user gesture to enable browser audio. Each play can overlap t
 ## Build and check
 
 Use a recent Node.js release. No package installation is needed. Run `node build.mjs` to rebuild the standalone HTML from the catalog and sources. Run `node test/engine.test.mjs` and `node test/trigger.test.mjs` to check the sound files, timing, exported audio and playback helper.
+
+Run `python3 -B -m unittest discover -s test -p 'test_cues.py'` to test the optional offline renderer.
 
 The sampler reads 24-bit PCM directly, draws each waveform from the actual samples and sums the selected clips at the specified intervals. The mixer preserves overlapping tails and lowers the whole sequence if its peak exceeds 89% of full scale.
 

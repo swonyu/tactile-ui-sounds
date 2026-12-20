@@ -1,0 +1,3 @@
+Tactile Cues usage rights
+
+You may run, copy and adapt the Tactile Cues skill, renderer and example recipe for personal and commercial projects. Credit is optional. No royalties are due for using the tool. The skill includes no recordings. Each sound you use retains its own terms, including any limits on sharing it in a standalone sample pack.
