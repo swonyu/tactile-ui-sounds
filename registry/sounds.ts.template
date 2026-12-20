@@ -1,0 +1,163 @@
+export type TactileCue = "press" | "open" | "confirm" | "error"
+
+export type TactileSounds = {
+  /** Call from a user gesture. Returns false if playback could not be scheduled. */
+  play: (cue: TactileCue) => Promise<boolean>
+  /** Stop voices and release the context. Returns false if still open; call again to retry or check a pending close. The player cannot be reused. */
+  dispose: () => Promise<boolean>
+}
+
+/*!
+ * __MATERIAL__ interface sounds for user-initiated browser playback.
+ * Usage terms: https://github.com/swonyu/tactile-ui-sounds/blob/main/USAGE.txt
+ *
+__USAGE__
+ */
+
+const WAIT_MS = 1200
+const MAX_VOICES = 16
+
+function within<T>(promise: Promise<T>, ms: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout>
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error("Audio timed out")), ms)
+  })
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer))
+}
+
+function decode(context: AudioContext, cue: TactileCue): Promise<AudioBuffer> {
+  const binary = atob(AUDIO[cue])
+  const bytes = new Uint8Array(binary.length)
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i)
+  return context.decodeAudioData(bytes.buffer)
+}
+
+/**
+ * Create a lazy player. Volume must be a finite number from 0 to 1.
+ * Each call can overlap previous calls. The oldest voice is stopped at the limit.
+ */
+export function create__MATERIAL__Sounds(options: { volume?: number } = {}): TactileSounds {
+  const volume = options.volume === undefined ? 0.6 : options.volume
+  if (typeof volume !== "number" || !Number.isFinite(volume) || volume < 0 || volume > 1) {
+    throw new RangeError("Volume must be a finite number from 0 to 1")
+  }
+
+  let context: AudioContext | undefined
+  let disposed = false
+  let disposal: Promise<boolean> | undefined
+  let closing = false
+  const buffers = new Map<TactileCue, Promise<AudioBuffer>>()
+  const voices = new Set<(stop: boolean) => void>()
+
+  function getBuffer(current: AudioContext, cue: TactileCue): Promise<AudioBuffer> {
+    const cached = buffers.get(cue)
+    if (cached) return cached
+    const pending = within(Promise.resolve().then(() => decode(current, cue)), WAIT_MS)
+      .catch((error: unknown) => {
+        if (buffers.get(cue) === pending) buffers.delete(cue)
+        throw error
+      })
+    buffers.set(cue, pending)
+    return pending
+  }
+
+  function startVoice(current: AudioContext, buffer: AudioBuffer): void {
+    if (voices.size >= MAX_VOICES) voices.values().next().value?.(true)
+    const source = current.createBufferSource()
+    let gain: GainNode | undefined
+    const release = (stop: boolean) => {
+      if (!voices.delete(release)) return
+      source.onended = null
+      if (stop) {
+        try { source.stop() } catch { /* Already stopped. */ }
+      }
+      try { source.disconnect() } catch { /* Already disconnected. */ }
+      try { gain?.disconnect() } catch { /* Already disconnected. */ }
+    }
+    voices.add(release)
+    try {
+      gain = current.createGain()
+      gain.gain.value = volume
+      source.buffer = buffer
+      source.connect(gain)
+      gain.connect(current.destination)
+      source.onended = () => release(false)
+      source.start()
+    } catch (error) {
+      release(true)
+      throw error
+    }
+  }
+
+  async function play(cue: TactileCue): Promise<boolean> {
+    if (disposed || typeof window === "undefined" || typeof cue !== "string" ||
+      !Object.prototype.hasOwnProperty.call(AUDIO, cue)) {
+      return false
+    }
+    const started = performance.now()
+    let pending: Promise<AudioBuffer> | undefined
+    try {
+      if (!context || context.state === "closed") {
+        const AudioContextClass = window.AudioContext ??
+          (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+        if (!AudioContextClass) return false
+        context = new AudioContextClass()
+        buffers.clear()
+      }
+      const current = context
+      // Resume immediately while the user gesture is still active.
+      const resume = current.state === "running" ? Promise.resolve() : current.resume()
+      pending = getBuffer(current, cue)
+      const [, buffer] = await within(Promise.all([resume, pending]), WAIT_MS)
+      pending = undefined
+      if (disposed || context !== current || current.state !== "running" || performance.now() - started >= WAIT_MS) {
+        return false
+      }
+      startVoice(current, buffer)
+      return true
+    } catch {
+      if (pending && buffers.get(cue) === pending) buffers.delete(cue)
+      // A later gesture can retry a failed resume or decode.
+      return false
+    }
+  }
+
+  function dispose(): Promise<boolean> {
+    disposed = true
+    for (const release of voices) release(true)
+    buffers.clear()
+    if (disposal) return disposal
+    const current = context
+    if (!current || current.state === "closed") {
+      context = undefined
+      return Promise.resolve(true)
+    }
+    // A timed out close is still running. Do not start another until it settles.
+    if (closing) return Promise.resolve(false)
+    closing = true
+    const close = Promise.resolve().then(() => {
+      if (current.state !== "closed") return current.close()
+    }).then(() => {
+      closing = false
+      if (current.state === "closed" && context === current) context = undefined
+    }, (error: unknown) => {
+      closing = false
+      throw error
+    })
+    disposal = within(close, WAIT_MS)
+      .then(() => current.state === "closed", () => current.state === "closed")
+      .then((closed) => {
+        if (closed && context === current) context = undefined
+        return closed
+      })
+      .finally(() => { disposal = undefined })
+    return disposal
+  }
+
+  return { play, dispose }
+}
+
+// Original 24-bit WAV files, embedded so playback needs no network request.
+const AUDIO: Record<TactileCue, string> = {
+__AUDIO__
+}
