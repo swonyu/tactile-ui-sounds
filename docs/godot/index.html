@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Godot 4 button sounds that survive scene changes · Tactile 12</title>
+<meta name="description" content="Add a click to every Godot 4 menu button with one Autoload. Try 12 free UI sounds in a working project, mute individual buttons and keep audio playing across scene changes.">
+<link rel="canonical" href="https://swonyu.github.io/tactile-ui-sounds/godot/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Keep Godot 4 button sounds playing through scene changes">
+<meta property="og:description" content="Download a working Godot project with a reusable Autoload and twelve free Ogg effects.">
+<meta property="og:image" content="https://swonyu.github.io/tactile-ui-sounds/godot/button-lab.png">
+<meta property="og:image:alt" content="Tactile 12 button lab in Godot, with three materials and four actions">
+<meta property="og:url" content="https://swonyu.github.io/tactile-ui-sounds/godot/">
+<meta name="theme-color" content="#f3f4ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c2624'/%3E%3Cpath d='M6 12h4v8H6zm8-6h4v20h-4zm8 4h4v12h-4z' fill='%23ff763e'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{font:17px/1.57 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#1c2624;background:#f3f4ee;margin:0}
+header,main,footer{max-width:1116px;margin:auto;padding-inline:clamp(18px,4vw,50px)}
+nav,footer,.links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{border-bottom:1px solid #95a29b;padding-block:21px}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:3px solid #004ceb;outline-offset:5px;border-radius:4px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:25px;letter-spacing:-1.2px;text-decoration:none}
+nav>a:last-child,footer{font-size:15px}
+article>div{display:grid;grid-template-columns:0.89fr 1.11fr;gap:clamp(25px,4vw,55px);align-items:center;padding:58px 0 52px}
+.kicker,figcaption,small{font:600 12px/1.55 ui-monospace,"SFMono-Regular",Consolas,monospace;letter-spacing:.035em;color:#43524d}
+.kicker{display:flex;align-items:center;gap:9px;margin:0 0 15px}
+.kicker:before{content:"";width:11px;height:11px;display:block;background:#f55724;border-radius:50%}
+h1,h2{line-height:1.055;letter-spacing:-.044em;text-wrap:balance;margin:0}
+h1{font-size:clamp(39px,4.9vw,60px)}
+h2{font-size:clamp(28px,3.4vw,39px);margin-bottom:17px}
+p{margin:16px 0}
+.download{background:#1c2624;color:#fff;padding:14px 21px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;text-decoration:none;gap:15px;font-weight:600;margin:8px 0 6px}
+.download:hover{background:#364743}
+small{display:block;font-weight:400}
+figure{margin:0;min-width:0}
+img{width:100%;height:auto;display:block;border:1px solid #b6c0bc;border-radius:14px;box-shadow:0 4px 0 #bcc4c0}
+figcaption{font-weight:400;margin-top:17px}
+section{display:grid;grid-template-columns:1fr 3fr;gap:20px;padding:42px 0;border-top:1px solid #aeb9b4}
+section .kicker{align-self:start;margin-top:8px}
+section>div{min-width:0;max-width:675px}
+section p:last-child{margin-bottom:0}
+code,pre{font:15px/1.55 ui-monospace,"SFMono-Regular",Consolas,monospace;letter-spacing:-.02em}
+code{overflow-wrap:anywhere;background:#e0e5df;color:#192e29;padding:.11em .22em;border-radius:3px}
+pre{background:#1c2624;color:#fff;margin:20px 0 0;padding:18px;border-radius:11px;white-space:pre-wrap;overflow-wrap:anywhere}
+pre code{font:inherit;background:transparent;color:inherit;padding:0}
+ol{padding-left:1.3em;margin:15px 0}
+li+li{margin-top:.8em}
+dl{margin:16px 0;font-size:16px}
+dl div{border-top:1px solid #c4cec7;display:grid;grid-template-columns:minmax(158px,.8fr) 1.65fr;align-items:start;padding:10px 0;gap:8px}
+dd{margin:0}
+footer{padding-block:26px 40px;border-top:1px solid #95a29b}
+@media(max-width:820px){
+article>div{grid-template-columns:1fr;gap:34px;padding-block:36px}
+article>div>div{max-width:560px}figure{max-width:590px}
+section{grid-template-columns:1fr;gap:0;padding-block:27px 32px}
+section .kicker{margin:0 0 10px}h1{font-size:clamp(40px,8vw,56px)}
+}
+@media(max-width:525px){
+body{font-size:16px}nav{padding-block:13px}.logo{font-size:22px}.logo svg{width:25px}nav>a:last-child{font-size:14px}
+dl div{grid-template-columns:1fr;gap:6px;padding-block:13px}
+pre,code{font-size:14px}pre{padding:13px}footer{flex-direction:column;align-items:start}
+}
+</style>
+</head>
+<body>
+<header><nav aria-label="Tactile">
+<a href="../" class="logo" aria-label="Tactile 12 sampler home"><svg aria-hidden="true" width="37" height="35" viewBox="0 0 52 45"><path fill="#1c2624" d="M2 16h7v13H2zm10-8h7v29h-7zM22 0h7v45h-7zM32 8h7v29h-7zm10 8h7v13h-7z"/></svg>Tactile 12</a>
+<a href="../">Try the sounds in your browser</a>
+</nav></header>
+<main>
+<article>
+<div>
+<div>
+<p class="kicker">GODOT 4 &nbsp; / &nbsp; MENU AUDIO</p>
+<h1>Keep the click when the scene changes</h1>
+<p>Press a button and the menu disappears. If the audio player belongs to that menu, the sound can disappear with it. Give the player its own home in an Autoload.</p>
+<a class="download" href="https://github.com/swonyu/tactile-ui-sounds/releases/download/v1.2.0/Tactile-12-Godot.zip">Download the Godot project <span aria-hidden="true">↓</span></a>
+<small>Free ZIP · 12 Ogg files · Tested in Godot 4.8</small>
+</div>
+<figure>
+<img src="button-lab.png" alt="The Godot demo has a mute switch, Paper, Ceramic and Relay selectors, four sound buttons and a Reload scene control." width="848" height="534">
+<figcaption>Run the project with F5. Choose Ceramic and press Reload scene. Listen for the end of the tone after the new menu appears.</figcaption>
+</figure>
+</div>
+<section aria-labelledby="install">
+<p class="kicker">01 &nbsp; INSTALL</p>
+<div>
+<h2 id="install">One click for every button</h2>
+<ol>
+<li>Extract the ZIP. Copy only the <code>tactile_ui</code> folder into the root of your own project. Let Godot finish importing all twelve sounds.</li>
+<li>Go to <strong>Project → Project Settings → Globals → Autoload</strong>. Select <code>res://tactile_ui/tactile_ui.gd</code>, name it <code>TactileUI</code> and click <strong>Add</strong>.</li>
+<li>Run the game. Press a button with the mouse, or focus one and press Enter. You should hear a paper tap either way.</li>
+</ol>
+<p>The script listens to <code>BaseButton.pressed</code> on existing buttons and new ones. It keeps six audio players alive as menus change. If you already play a click in a button handler, remove that click or silence that button below.</p>
+</div>
+</section>
+<section aria-labelledby="choose">
+<p class="kicker">02 &nbsp; ASSIGN</p>
+<div>
+<h2 id="choose">Make a button sound different</h2>
+<p>Select the button in the Scene dock. Create a group in the Groups dock and tick its box. The first match in this list wins.</p>
+<dl>
+<div><dt><code>tactile_quiet</code></dt><dd>Leave this button silent.</dd></div>
+<div><dt><code>tactile_error</code></dt><dd>Play an error tone.</dd></div>
+<div><dt><code>tactile_confirm</code></dt><dd>Mark a completed action.</dd></div>
+<div><dt><code>tactile_open</code></dt><dd>Open a panel or enter a scene.</dd></div>
+<div><dt>No match</dt><dd>Use the regular button press.</dd></div>
+</dl>
+<p>If your own handler disables the button before the sound starts, use <code>button.set_deferred("disabled", true)</code> to let the click play first.</p>
+<p>For a save that can fail, silence the button and wait for the result before choosing the sound.</p>
+<pre><code>func _on_save_finished(ok: bool) -&gt; void:
+    var cue := "confirm" if ok else "error"
+    TactileUI.play_cue(cue)</code></pre>
+</div>
+</section>
+<section aria-labelledby="finish">
+<p class="kicker">03 &nbsp; CHECK</p>
+<div>
+<h2 id="finish">Tune the mix and export</h2>
+<p>Choose <code>Paper</code>, <code>Ceramic</code> or <code>Relay</code>. Connect the enabled setting to your own mute control. Settings last until the game closes.</p>
+<pre><code>func _ready() -&gt; void:
+    TactileUI.set_material_name("Relay")
+    TactileUI.set_volume_db(-10.0)
+    TactileUI.set_enabled(true)</code></pre>
+<p>Use <strong>Export all resources</strong> or explicitly include the Ogg files under <code>res://tactile_ui/audio/</code>. The script loads them at startup.</p>
+<p>You can use the sounds in personal and commercial games without attribution. Keep the standalone files out of asset packs. See the <a href="https://github.com/swonyu/tactile-ui-sounds/blob/main/godot/tactile_ui/USAGE.txt">usage terms</a> for details.</p>
+</div>
+</section>
+</article>
+</main>
+<footer>
+<a href="../">Play the free sounds</a>
+<a href="https://github.com/swonyu/tactile-ui-sounds/tree/main/godot">Read the project source</a>
+<a href="https://docs.godotengine.org/en/stable/tutorials/scripting/singletons_autoload.html">How Autoload works</a>
+</footer>
+</body>
+</html>

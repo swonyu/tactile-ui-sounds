@@ -1,0 +1,25 @@
+config_version=5
+
+[application]
+
+config/name="Tactile 12 Button Lab"
+run/main_scene="res://button_lab.tscn"
+config/features=PackedStringArray("4.4", "GL Compatibility")
+config/auto_accept_quit=true
+
+[display]
+
+window/size/viewport_width=848
+window/size/viewport_height=534
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[autoload]
+
+TactileUI="*res://tactile_ui/tactile_ui.gd"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.8549, 0.8706, 0.8549, 1)

@@ -1,0 +1,7 @@
+Tactile 12 for Godot
+
+Use and adapt these twelve sounds, the Godot playback script and the example scene in your own personal and commercial projects. Credit is optional. No royalties are due. You can deliver finished games, apps and client projects with the sounds and scripts embedded.
+
+You may copy the script into your source tree and adapt it for your own needs. Keep the sounds and the demo out of standalone asset distributions, sample packs and competing sound libraries. This includes sounds exported as a new standalone pack. Share the project link to point others to the original files.
+
+These rights are nonexclusive. The sounds were synthesized with original code developed with AI assistance. The example uses no third-party recordings. Any replacement sounds retain their own license terms.

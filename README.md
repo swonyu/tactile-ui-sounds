@@ -25,6 +25,12 @@ Each of the twelve sounds comes in two mono formats at 48 kHz. Choose [24-bit WA
 - **Ceramic**  [Press](audio/WAV/Ceramic/press_01.wav) · [Open](audio/WAV/Ceramic/open_01.wav) · [Confirm](audio/WAV/Ceramic/confirm_01.wav) · [Error](audio/WAV/Ceramic/error_01.wav)
 - **Relay**  [Press](audio/WAV/Relay/press_01.wav) · [Open](audio/WAV/Relay/open_01.wav) · [Confirm](audio/WAV/Relay/confirm_01.wav) · [Error](audio/WAV/Relay/error_01.wav)
 
+## Godot 4 button sounds
+
+[Download the Godot project](https://github.com/swonyu/tactile-ui-sounds/releases/download/v1.2.0/Tactile-12-Godot.zip) · [Setup guide](https://swonyu.github.io/tactile-ui-sounds/godot/) · [Script and usage rights](godot/README.md)
+
+Press **Reload scene** in the example and listen to the tone continue into the next menu. The audio players live in an Autoload that connects to existing and new buttons. Choose one of three materials, change the sound on a particular button with a group or leave it silent. You can use just the `tactile_ui` folder in an existing project. The example was tested in Godot 4.8 on macOS.
+
 ## Mix a cue from the command line
 
 The [Tactile Cues skill](skills/tactile-cues/SKILL.md) works with these sounds or short WAVs you already have. Run this from the project folder with Python 3.9 or newer. It uses the standard library and leaves the source files alone.
